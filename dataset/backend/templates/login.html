@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | InternMatch</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, #24213d, #8465df, #c7b8f4);
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            padding: 42px;
+            border-radius: 25px;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 20px 60px rgba(20,10,50,0.25);
+        }
+
+        .logo {
+            text-align: center;
+            font-family: 'Outfit', sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+            color: #24213d;
+        }
+
+        .logo span {
+            color: #8465df;
+        }
+
+        .subtitle {
+            text-align: center;
+            margin: 10px 0 30px;
+            color: #77768c;
+            font-size: 14px;
+        }
+
+        h2 {
+            color: #24213d;
+            margin-bottom: 22px;
+            text-align: center;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #38334f;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 20px;
+            border: 1px solid #e3ddef;
+            border-radius: 12px;
+            outline: none;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        input:focus {
+            border-color: #8465df;
+            box-shadow: 0 0 0 3px rgba(132,101,223,0.12);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: #8465df;
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #6e50c6;
+        }
+
+        .message {
+            padding: 11px;
+            margin-bottom: 18px;
+            border-radius: 10px;
+            background: #fce8e8;
+            color: #a33333;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .signup {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 13px;
+            color: #77768c;
+        }
+
+        .signup a {
+            color: #8465df;
+            font-weight: 700;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-card">
+
+        <div class="logo">Intern<span>Match</span></div>
+
+        <p class="subtitle">Your next opportunity starts here.</p>
+
+        <h2>Welcome Back!</h2>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="message">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('login') }}">
+
+            <label>Email Address</label>
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label>Password</label>
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button type="submit">Login to InternMatch</button>
+
+        </form>
+
+        <div class="signup">
+            Don't have an account?
+            <a href="{{ url_for('signup') }}">Create Account</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

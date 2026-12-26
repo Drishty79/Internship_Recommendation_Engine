@@ -1,0 +1,924 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InternMatch | Discover Your Future</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --purple: #8465df;
+            --dark: #24213d;
+            --muted: #77768c;
+            --glass: rgba(255,255,255,0.78);
+            --border: rgba(255,255,255,0.65);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--dark);
+            background: #f6f4fb;
+            overflow-x: hidden;
+        }
+
+        /* NAVIGATION */
+
+        header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 10;
+            padding: 24px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .logo span { color: #d7c8ff; }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(255,255,255,0.9);
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: #d7c8ff; }
+
+        .nav-pill {
+            padding: 11px 19px;
+            border: 1px solid rgba(255,255,255,0.5);
+            border-radius: 30px;
+            background: rgba(255,255,255,0.13);
+            backdrop-filter: blur(12px);
+        }
+
+        /* HERO BACKGROUND */
+
+        .hero {
+            min-height: 680px;
+            height: 88vh;
+            max-height: 850px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 110px 20px 120px;
+            color: white;
+            background:
+                linear-gradient(110deg,
+                    rgba(24,20,48,0.78),
+                    rgba(53,39,91,0.48),
+                    rgba(24,30,56,0.68)),
+                url("https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=2000&q=90");
+            background-size: cover;
+            background-position: center;
+            animation: heroZoom 24s ease-in-out infinite alternate;
+            overflow: hidden;
+        }
+
+        @keyframes heroZoom {
+            from { background-size: 100% auto; }
+            to { background-size: 112% auto; }
+        }
+
+        .hero::before,
+        .hero::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(75px);
+            pointer-events: none;
+            animation: floatGlow 9s ease-in-out infinite alternate;
+        }
+
+        .hero::before {
+            width: 330px;
+            height: 330px;
+            background: rgba(164,123,255,0.45);
+            top: 12%;
+            left: -100px;
+        }
+
+        .hero::after {
+            width: 300px;
+            height: 300px;
+            background: rgba(105,167,255,0.35);
+            bottom: 0;
+            right: -80px;
+            animation-delay: 2s;
+        }
+
+        @keyframes floatGlow {
+            from { transform: translate(0,0); }
+            to { transform: translate(45px,-35px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 850px;
+            animation: fadeUp 1s ease both;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 9px 17px;
+            border: 1px solid rgba(255,255,255,0.35);
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            font-size: 12px;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            margin-bottom: 27px;
+        }
+
+        .hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(42px, 6vw, 75px);
+            line-height: 1.08;
+            letter-spacing: -2.5px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            color: #d8c7ff;
+        }
+
+        .hero p {
+            max-width: 630px;
+            margin: auto;
+            color: rgba(255,255,255,0.85);
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .hero-button {
+            display: inline-block;
+            margin-top: 32px;
+            padding: 15px 27px;
+            border-radius: 30px;
+            color: #39285f;
+            background: white;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.15);
+        }
+
+        .hero-button:hover {
+            transform: translateY(-4px);
+            background: #e9e0ff;
+        }
+
+        .scroll-note {
+            position: absolute;
+            bottom: 28px;
+            left: 0;
+            width: 100%;
+            color: rgba(255,255,255,0.7);
+            font-size: 12px;
+            letter-spacing: 2px;
+            z-index: 2;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-container {
+            max-width: 1120px;
+            width: 91%;
+            margin: -65px auto 75px;
+            position: relative;
+            z-index: 4;
+        }
+
+        .glass-panel {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border-radius: 24px;
+            box-shadow: 0 20px 65px rgba(49,39,90,0.12);
+        }
+
+        .profile-panel {
+            padding: 38px;
+        }
+
+        .section-label {
+            color: var(--purple);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .section-heading {
+            font-family: 'Outfit', sans-serif;
+            font-size: 30px;
+            letter-spacing: -0.8px;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: var(--muted);
+            line-height: 1.7;
+            font-size: 14px;
+            margin-bottom: 26px;
+        }
+
+        /* FORM */
+
+        .upload-area {
+            padding: 30px 20px;
+            text-align: center;
+            border: 2px dashed #c8b9ee;
+            border-radius: 18px;
+            background: linear-gradient(135deg,
+                rgba(242,237,255,0.8),
+                rgba(236,244,255,0.8));
+            transition: 0.3s;
+        }
+
+        .upload-area:hover {
+            border-color: var(--purple);
+            transform: translateY(-3px);
+        }
+
+        .upload-icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .upload-area h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .upload-area p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 19px;
+        }
+
+        input[type="file"] {
+            display: block;
+            width: 100%;
+            max-width: 400px;
+            margin: auto;
+            padding: 12px;
+            background: white;
+            border: 1px solid #e2dcef;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 13px;
+        }
+
+        .or {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #9994aa;
+            font-size: 12px;
+            margin: 23px 0;
+        }
+
+        .or::before,
+        .or::after {
+            content: "";
+            height: 1px;
+            background: #e6e0f0;
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid #e3deed;
+            background: rgba(255,255,255,0.85);
+            border-radius: 12px;
+            outline: none;
+            font-family: inherit;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--purple);
+            box-shadow: 0 0 0 4px rgba(132,101,223,0.1);
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 17px;
+            border: none;
+            border-radius: 12px;
+            margin-top: 23px;
+            color: white;
+            background: linear-gradient(110deg,#8060d9,#6385e9);
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 9px 24px rgba(111,91,202,0.25);
+            transition: 0.3s;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 30px rgba(111,91,202,0.35);
+        }
+
+        .privacy-note {
+            text-align: center;
+            color: #9290a2;
+            font-size: 12px;
+            margin-top: 15px;
+        }
+
+        .error {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            color: #a52e43;
+            background: #fff0f2;
+            border: 1px solid #ffd6dd;
+            font-size: 14px;
+        }
+
+        /* SKILLS */
+
+        .skills-box {
+            padding: 20px;
+            background: #f2effc;
+            border: 1px solid #e4dcfa;
+            border-radius: 15px;
+            margin-top: 25px;
+        }
+
+        .skills-box h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 17px;
+            margin-bottom: 13px;
+        }
+
+        .skill {
+            display: inline-block;
+            padding: 8px 13px;
+            border-radius: 30px;
+            margin: 4px;
+            background: white;
+            border: 1px solid #e2d8fa;
+            color: #7153b9;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* RESULTS */
+
+        .results {
+            margin-top: 65px;
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            margin-bottom: 25px;
+            gap: 15px;
+        }
+
+        .results-header h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 32px;
+        }
+
+        .results-header p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .results-count {
+            padding: 10px 15px;
+            border-radius: 30px;
+            background: #ebe5ff;
+            color: #7659c0;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .internship-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0,1fr));
+            gap: 20px;
+        }
+
+        .internship-card {
+            padding: 25px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.85);
+            border: 1px solid rgba(255,255,255,0.9);
+            box-shadow: 0 12px 35px rgba(49,39,90,0.07);
+            transition: 0.35s;
+            animation: fadeUp 0.6s ease both;
+        }
+
+        .internship-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 20px 45px rgba(70,53,130,0.13);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .company-logo {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            background: linear-gradient(135deg,#eee7ff,#dceaff);
+            color: #6f56b7;
+            font-family: 'Outfit', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .score {
+            background: #e9f8f0;
+            color: #198456;
+            padding: 8px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .internship-card h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 21px;
+            margin-bottom: 7px;
+        }
+
+        .company-name {
+            color: #77728e;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 18px 0;
+        }
+
+        .detail {
+            padding: 12px;
+            border-radius: 11px;
+            background: #f7f5fc;
+        }
+
+        .detail small {
+            display: block;
+            color: #9290a2;
+            font-size: 11px;
+            margin-bottom: 5px;
+        }
+
+        .detail strong {
+            font-size: 13px;
+            color: #413b5e;
+            overflow-wrap: anywhere;
+        }
+
+        .required-skills {
+            color: #77768c;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-top: 13px;
+        }
+
+        .required-skills strong { color: #46405f; }
+
+        .visit {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 13px;
+            margin-top: 20px;
+            border-radius: 11px;
+            background: #eee9fc;
+            color: #7153b9;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 800;
+            transition: 0.3s;
+        }
+
+        .visit:hover {
+            background: #8060d9;
+            color: white;
+        }
+
+        .no-link {
+            display: block;
+            color: #aaa5b7;
+            font-size: 12px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        /* BOTTOM SECTION */
+
+        .bottom-banner {
+            margin-top: 60px;
+            padding: 35px;
+            border-radius: 22px;
+            color: white;
+            text-align: center;
+            background:
+                linear-gradient(110deg,rgba(44,34,81,0.88),rgba(93,73,147,0.8)),
+                url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .bottom-banner h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .bottom-banner p {
+            color: rgba(255,255,255,0.8);
+            font-size: 13px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 15px;
+            color: #858198;
+            font-size: 12px;
+        }
+
+        footer strong { color: #7256b7; }
+
+        /* MOBILE */
+
+        @media(max-width: 750px) {
+            header {
+                padding: 20px 5%;
+            }
+
+            .nav-links { gap: 13px; }
+            .nav-links a { font-size: 12px; }
+            .nav-links a:nth-child(2) { display: none; }
+
+            .hero {
+                min-height: 620px;
+                height: 75vh;
+                background-size: cover;
+            }
+
+            .hero h1 {
+                letter-spacing: -1px;
+            }
+
+            .hero p { font-size: 14px; }
+
+            .main-container { width: 93%; }
+
+            .profile-panel { padding: 23px; }
+
+            .internship-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .results-header h2 { font-size: 26px; }
+        }
+
+        @media(max-width: 420px) {
+            .logo { font-size: 22px; }
+            .nav-links a:nth-child(1) { display: none; }
+            .hero h1 { font-size: 40px; }
+            .section-heading { font-size: 25px; }
+            .results-header { align-items: start; flex-direction: column; }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Intern<span>Match.</span></div>
+
+    <nav class="nav-links">
+        <a href="#">Home</a>
+        <a href="#profile">Find Internships</a>
+        <a href="#about" class="nav-pill">About Us</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+    <div class="hero-content">
+
+        <div class="hero-tag">
+            ✦ Your next opportunity starts here
+        </div>
+
+        <h1>
+            Discover your <span>potential.</span><br>
+            Find your perfect fit.
+        </h1>
+
+        <p>
+            Your skills deserve the right opportunity.
+            Let AI help you discover internships that match
+            your interests, abilities and career goals.
+        </p>
+
+        <a href="#profile" class="hero-button">
+            Explore Opportunities &nbsp; →
+        </a>
+
+    </div>
+
+    <div class="scroll-note">SCROLL TO DISCOVER ↓</div>
+</section>
+
+<!-- MAIN CONTENT -->
+
+<main class="main-container">
+
+    <section class="glass-panel profile-panel" id="profile">
+
+        <div class="section-label">✦ Let's get started</div>
+
+        <h2 class="section-heading">
+            Build your internship profile
+        </h2>
+
+        <p class="description">
+            Upload your resume and let our recommendation engine
+            discover opportunities that fit your technical skills.
+        </p>
+
+        {% if error %}
+            <div class="error">⚠ {{ error }}</div>
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <div class="upload-area">
+
+                <div class="upload-icon">📄</div>
+
+                <h3>Upload your resume</h3>
+
+                <p>
+                    Choose your PDF or DOCX resume to extract your skills.
+                </p>
+
+                <input
+                    type="file"
+                    name="resume"
+                    accept=".pdf,.docx"
+                >
+
+            </div>
+
+            <div class="or">OR ENTER YOUR SKILLS MANUALLY</div>
+
+            <label for="skills">Your technical skills</label>
+
+            <input
+                type="text"
+                id="skills"
+                name="skills"
+                placeholder="Python, Machine Learning, SQL, React..."
+                value="{{ student_skills }}"
+            >
+
+            <button type="submit" class="submit-button">
+                ✨ &nbsp; Find My Internships
+            </button>
+
+            <p class="privacy-note">
+                🔒 Your resume is processed for matching in this session.
+            </p>
+
+        </form>
+
+        {% if extracted_skills %}
+
+            <div class="skills-box">
+
+                <h3>✨ Skills found in your resume</h3>
+
+                {% for skill in extracted_skills %}
+                    <span class="skill">{{ skill }}</span>
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+    <!-- RECOMMENDATIONS -->
+
+    {% if recommendations is not none %}
+
+        <section class="results" id="results">
+
+            <div class="results-header">
+
+                <div>
+                    <div class="section-label">✦ Made for your profile</div>
+                    <h2>Your top matches</h2>
+                    <p>Internship opportunities selected using your skills.</p>
+                </div>
+
+                <div class="results-count">
+                    {{ recommendations|length }} Opportunities
+                </div>
+
+            </div>
+
+            <div class="internship-grid">
+
+                {% for internship in recommendations %}
+
+                    <article class="internship-card">
+
+                        <div class="card-top">
+
+                            <div class="company-logo">
+                                {{ internship["Company Name"][:1]|upper }}
+                            </div>
+
+                            <div class="score">
+                                ✦ {{ internship["Similarity Score"] }}% Match
+                            </div>
+
+                        </div>
+
+                        <h3>{{ internship["Role"] }}</h3>
+
+                        <div class="company-name">
+                            {{ internship["Company Name"] }}
+                        </div>
+
+                        <div class="details">
+
+                            <div class="detail">
+                                <small>📍 Location</small>
+                                <strong>{{ internship["Location"] or "Not specified" }}</strong>
+                            </div>
+
+                            <div class="detail">
+                                <small>⏳ Duration</small>
+                                <strong>{{ internship["Duration"] or "Not specified" }}</strong>
+                            </div>
+
+                            <div class="detail">
+                                <small>💰 Stipend</small>
+                                <strong>{{ internship["Stipend"] or "Not specified" }}</strong>
+                            </div>
+
+                            <div class="detail">
+                                <small>🎯 Match score</small>
+                                <strong>{{ internship["Similarity Score"] }}%</strong>
+                            </div>
+
+                        </div>
+
+                        <div class="required-skills">
+                            <strong>Required skills:</strong><br>
+                            {{ internship["Skills"] }}
+                        </div>
+
+                        {% if internship["Website Link"] %}
+                            <a
+                                class="visit"
+                                href="{{ internship['Website Link'] }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                View Opportunity &nbsp; →
+                            </a>
+                        {% else %}
+                            <span class="no-link">
+                                Opportunity link unavailable
+                            </span>
+                        {% endif %}
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    {% endif %}
+
+    <!-- ABOUT -->
+
+    <section class="bottom-banner" id="about">
+
+        <h2>Your journey. Your skills. Your opportunity.</h2>
+
+        <p>
+            Powered by Machine Learning · Built for aspiring professionals
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    <strong>InternMatch.</strong>
+    <br><br>
+    AI-Based Internship Recommendation Engine | CMRIT
+</footer>
+
+
+<script>
+    window.addEventListener("load", function () {
+        const results = document.getElementById("results");
+
+        if (results) {
+            results.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }
+    });
+</script>
+</body>
+</html>
